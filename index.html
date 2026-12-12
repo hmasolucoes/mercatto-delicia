@@ -208,7 +208,7 @@ var dx=0,sx=0,sl=0,mv=0;r.addEventListener('pointerdown',function(e){if(e.pointe
 addEventListener('pointermove',function(e){if(!dx)return;var d=e.clientX-sx;if(Math.abs(d)>4){mv=1;r.classList.add('dg')}if(mv)r.scrollLeft=sl-d});
 addEventListener('pointerup',function(){if(dx){dx=0;r.classList.remove('dg')}});
 r.addEventListener('click',function(e){if(mv){e.preventDefault();e.stopPropagation();mv=0}},true);r.addEventListener('dragstart',function(e){e.preventDefault()})}
-rail(document.getElementById('rail'),3400);rail(document.getElementById('rail2'),3800);
+rail(document.getElementById('rail'),1500);rail(document.getElementById('rail2'),2400);
 // tic
 var ac;document.addEventListener('pointerdown',function(ev){if(!ev.target.closest('.btn,.ob,.cta,.pc,.fab a'))return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.setValueAtTime(2400,t);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.02);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.025)}catch(x){}});
 })();</script>
